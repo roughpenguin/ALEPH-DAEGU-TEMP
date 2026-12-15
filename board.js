@@ -142,7 +142,7 @@ function paint() {
   put('historyTitle',test?'합성 일별 기록':saved?'공개 보존 기록':'이 브라우저의 일별 기록');
   put('hint',test?'시험 초기화는 합성 기록만 비웁니다.':saved?'공개 원천의 두 번째 조회일이 추가되면 두 날짜의 차이를 계산합니다.':'한국 시간으로 같은 날은 한 건으로 갱신합니다. 등록 당시의 값은 공개 기록에서 확인하세요.');
   put('proofNote',test?'합성 시험 전용입니다.':'원천 시각은 아래에 UTC로도 표시합니다. 원자료의 time은 유닉스 초입니다.');
-  put('log',state.log.map(x=>'T04-'+x.id+'  ·  '+x.error+'  ·  '+x.count+'건  ·  '+x.value+' pt  ·  '+x.record).join('\n')||'먼저 정상 조회 또는 장애를 선택하세요.');
+  put('log',state.log.map(x=>x.id+'  ·  '+x.error+'  ·  '+x.count+'건  ·  '+x.value+' pt  ·  '+x.record).join('\n')||'먼저 정상 조회 또는 장애를 선택하세요.');
   showRows(state);
 }
 function problem() {put('notice','저장소에 접근할 수 없습니다. 브라우저의 사이트 데이터 설정을 확인해 주세요.')}

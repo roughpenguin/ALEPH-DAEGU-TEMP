@@ -1,1 +1,1 @@
-const reviewRecords = [];
+const reviewRecords = [{"transport":{"mode":"http","status":200},"virtual_now":"2026-12-15T02:23:29.776Z","payload":{"latitude":35.85,"longitude":128.625,"generationtime_ms":0.024318695068359375,"utc_offset_seconds":32400,"timezone":"Asia/Seoul","timezone_abbreviation":"GMT+9","elevation":44,"current_units":{"time":"unixtime","interval":900,"temperature_2m":"°C"},"current":{"time":1797300900,"interval":900,"temperature_2m":7.1}}}];
