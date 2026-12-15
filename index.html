@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대구 기온 기록실 · 오늘의 정보판</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./engine.js"></script>
+<script defer src="./samples.js"></script>
+<script defer src="./archive.js"></script>
+<script defer src="./board.js"></script>
+</head>
+<body>
+<header><div class="brand"><i></i> 기온 기록실</div><span>대구광역시　·　Asia/Seoul</span></header>
+<main>
+<nav aria-label="화면 선택">
+<button data-panel="live" aria-pressed="true">현재 기온</button>
+<button data-panel="archive" aria-pressed="false">공개 기록</button>
+<button data-panel="demo" aria-pressed="false">장애 재현</button>
+</nav>
+<div id="intro">
+  <h1 id="title">대구의 지금</h1>
+  <p id="note">지상 2m 기온 · Open-Meteo 기상 모델</p>
+</div>
+<section id="controls" hidden>
+<div class="bar"><strong>합성 데이터만 사용</strong><button id="reset">시험 초기화</button></div>
+<div class="buttons" id="normal"></div>
+<p>장애를 선택하면 1일차 정상값 100 → 105를 먼저 재생합니다.</p>
+<div class="buttons" id="failures"></div>
+</section>
+<div id="notice" role="status"></div>
+<section class="dashboard">
+<div class="hero">
+  <div class="sun"></div><div class="mountain back"></div><div class="mountain front"></div>
+  <div class="tower"><i></i></div>
+  <div class="content">
+    <div class="eyebrow" id="label"></div>
+    <div class="number"><span id="number">—</span><span id="unit"></span></div>
+    <div id="delta"></div>
+  </div>
+  <div class="city">DAEGU　/　35.87° N　128.60° E</div>
+</div>
+<div class="facts">
+<div class="bar"><h2>조회 정보</h2><span id="badge"></span></div>
+<dl>
+<dt>출처</dt><dd id="source"></dd>
+<dt>출처 시각</dt><dd id="observed"></dd>
+<dt>조회 시각</dt><dd id="fetched"></dd>
+<dt>기준 시간대</dt><dd>Asia/Seoul (KST)</dd>
+</dl>
+<div id="code"></div>
+<p id="error" role="alert"></p>
+<button id="refresh" class="primary">지금 조회</button>
+</div>
+</section>
+<section class="history">
+<div class="bar"><h2 id="historyTitle">일별 기록</h2><b id="count"></b></div>
+<p id="hint"></p>
+<div id="rows"></div>
+</section>
+<section id="trace" hidden><h2>재생 상태표</h2><div id="log"></div></section>
+<details id="proof"><summary>원자료 · 저장값 · 영수증 항목 대조</summary>
+<p id="proofNote">실제 조회 기록을 펼치면 원본 응답과 영수증에 입력할 값을 확인할 수 있습니다.</p>
+<div id="details"></div>
+</details>
+<footer><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 모든 시각은 한국 시간 기준입니다.</footer>
+</main></body></html>
